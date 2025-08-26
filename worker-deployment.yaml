@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis-worker
+  namespace: demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: redis-worker
+  template:
+    metadata:
+      labels:
+        app: redis-worker
+    spec:
+      containers:
+      - name: redis-worker
+        image: clarshad/redis-worker:latest
+        imagePullPolicy: Always
+        env:
+        - name: REDIS_HOST
+          value: "redis:6379"
+

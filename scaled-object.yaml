@@ -1,0 +1,19 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: redis-worker-scaledobject
+  namespace: demo
+spec:
+  scaleTargetRef:
+    name: redis-worker   # Deployment name
+  pollingInterval: 5     # Check every 5 sec
+  cooldownPeriod: 30     # Scale down after 30 sec idle
+  minReplicaCount: 1
+  maxReplicaCount: 10
+  triggers:
+  - type: redis
+    metadata:
+      address: redis.demo.svc.cluster.local:6379
+      listName: myqueue
+      listLength: "5"   # If >5 items in list, scale up
+
